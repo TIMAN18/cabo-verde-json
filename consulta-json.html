@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta aos ficheiros JSON · Código Geográfico de Cabo Verde</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .linha-base{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:1rem}
+    .linha-base label{flex:1;min-width:260px;margin:0}
+    .grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.2rem 1rem}
+    .log{list-style:none;padding:0;margin:.5rem 0 0;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+    .log li{padding:.25rem .5rem;border-bottom:1px solid var(--borda);word-break:break-all}
+    .log .ok{color:#116329}.log .ko{color:var(--perigo)}
+    pre.saida{background:#14211f;color:#d7f0ea;padding:1rem;border-radius:8px;overflow:auto;max-height:320px;font-size:.82rem}
+    .duas{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}
+    @media(max-width:800px){.duas{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topo"><div class="topo-in">
+  <span class="marca">🇨🇻 Código Geográfico</span>
+  <nav class="menu"><a href="index.php">← Voltar à aplicação</a></nav>
+</div></header>
+
+<main class="conteudo">
+  <h1>Consulta aos ficheiros JSON</h1>
+  <p class="sub">Esta página <strong>não usa PHP nem base de dados</strong>: faz <strong>um</strong> pedido <code>GET</code> ao ficheiro
+     <code>cabo_verde.json</code> e navega nele em memória. Muda o endereço para o leres de um servidor online (por exemplo, GitHub Pages).</p>
+
+  <div class="caixa" style="max-width:none">
+    <div class="linha-base">
+      <label>Endereço do ficheiro JSON
+        <input type="text" id="url" value="data/cabo_verde.json" spellcheck="false">
+      </label>
+      <button class="btn" type="button" id="carregar">Carregar</button>
+    </div>
+
+    <div class="grelha" id="niveis">
+      <label>Ilha<select data-nivel="ilhas" data-vazio="— escolhe a ilha —"></select></label>
+      <label>Concelho<select data-nivel="concelhos" data-vazio="— escolhe o concelho —"></select></label>
+      <label>Freguesia<select data-nivel="freguesias" data-vazio="— escolhe a freguesia —"></select></label>
+      <label>Zona<select data-nivel="zonas" data-vazio="— escolhe a zona —"></select></label>
+      <label>Lugar<select data-nivel="lugares" data-vazio="— escolhe o lugar —"></select></label>
+    </div>
+  </div>
+
+  <div class="duas" style="margin-top:1rem">
+    <div>
+      <h2>Pedidos (request)</h2>
+      <ul class="log" id="log"></ul>
+    </div>
+    <div>
+      <h2>Dados do nível escolhido</h2>
+      <pre class="saida" id="saida">A aguardar resposta…</pre>
+    </div>
+  </div>
+</main>
+
+<script src="js/consulta-json.js"></script>
+</body>
+</html>
